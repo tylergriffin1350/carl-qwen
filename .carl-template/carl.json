@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "last_modified": null,
+  "config": {
+    "devmode": false,
+    "post_compact_gate": true,
+    "global_exclude": [],
+    "context_brackets": {
+      "FRESH": {
+        "enabled": true,
+        "rules": []
+      },
+      "MODERATE": {
+        "enabled": true,
+        "rules": [
+          "Keep responses focused — avoid unnecessary exploration",
+          "Prefer targeted edits over full file rewrites"
+        ]
+      },
+      "DEPLETED": {
+        "enabled": true,
+        "rules": [
+          "Minimize tool calls — batch aggressively",
+          "Skip verbose explanations — action over narration",
+          "Consider suggesting /compact or spawning a subagent for remaining work"
+        ]
+      }
+    },
+    "commands": {}
+  },
+  "domains": {
+    "GLOBAL": {
+      "state": "active",
+      "always_on": true,
+      "recall": ["universal"],
+      "exclude": [],
+      "rules": [
+        {
+          "id": 0,
+          "text": "NEVER use relative paths in code — use absolute. NEVER use absolute paths when referencing files to user — use relative.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 1,
+          "text": "NEVER run independent tool calls sequentially — batch them in parallel.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 2,
+          "text": "NEVER mark tasks complete without validation — test everything, require proof.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        }
+      ],
+      "decisions": []
+    },
+    "DEVELOPMENT": {
+      "state": "active",
+      "always_on": false,
+      "recall": ["write code for", "fix this bug", "implement this feature", "build this component", "refactor this", "add this endpoint", "programming task", "code review"],
+      "exclude": [],
+      "rules": [],
+      "decisions": []
+    },
+    "PAUL": {
+      "state": "active",
+      "always_on": false,
+      "recall": [
+        "paul",
+        "plan phase",
+        "apply phase",
+        "unify phase",
+        "PLAN.md",
+        "STATE.md",
+        "development workflow",
+        "vibe coding",
+        "ai development",
+        "planning framework",
+        ".paul/"
+      ],
+      "exclude": [],
+      "rules": [
+        {
+          "id": 0,
+          "text": "PAUL governs structured AI development via Plan-Apply-Unify loop. Requires .paul/ directory.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 1,
+          "text": "LOAD BEFORE EXECUTE: Before ANY /paul:* command, MUST Read the command file (~/.qwen/paul-framework/commands/qwen-paul/{name}.md) AND its execution_context workflow file. NEVER execute PAUL commands from memory or inference - always load the actual files first. If files cannot be loaded, STOP and inform user.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 2,
+          "text": "No implementation code without approved PLAN.md. Research/exploration OK. Violation = stop, request approval.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 3,
+          "text": "Every APPLY must be followed by UNIFY. UNIFY reconciles plan vs actual, updates STATE.md, logs decisions.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 4,
+          "text": "Respect PLAN.md Boundaries / DO NOT CHANGE sections. Stop and confirm before modifying protected items.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 5,
+          "text": "When blocked: document in STATE.md Blockers, notify human, await approval before workarounds.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 6,
+          "text": "At phase transition: VERIFY state consistency (STATE.md, PROJECT.md, ROADMAP.md aligned). Blocking error if misaligned. Re-read full files, check all fields.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 7,
+          "text": "Tasks require verification criteria: <verify>[proof of success]</verify>. No verify = cannot complete.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 8,
+          "text": "Log all APPLY deviations: what, why, downstream impact. Audit trail for UNIFY.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 9,
+          "text": "Use BDD acceptance criteria: Given [precondition] / When [action] / Then [outcome].",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 10,
+          "text": "Size tasks for single session (~50% context). Split larger tasks during planning.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 11,
+          "text": "One commit per phase at transition. Format: {type}({phase}): {description}. WIP commits optional at pause. Version alignment required at milestone.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        },
+        {
+          "id": 12,
+          "text": "Urgent work uses decimal phases (2.1, 2.2). Integers = planned, decimals = interruptions.",
+          "added": null,
+          "last_reviewed": null,
+          "source": "template"
+        }
+      ],
+      "decisions": []
+    }
+  },
+  "staging": []
+}

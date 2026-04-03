@@ -1,0 +1,39 @@
+{
+  "name": "carl-qwen",
+  "version": "1.0.2",
+  "description": "Context Augmentation & Reinforcement Layer - Dynamic rules for Qwen Code",
+  "bin": {
+    "carl-qwen": "bin/install.js"
+  },
+  "files": [
+    "bin",
+    "hooks",
+    "mcp",
+    ".carl-template",
+    "README.md"
+  ],
+  "keywords": [
+    "qwen",
+    "qwen-code",
+    "qwen-cli",
+    "ai",
+    "rules",
+    "context",
+    "carl",
+    "dynamic-rules",
+    "prompt-engineering"
+  ],
+  "author": "Chris Kahler (adapted for Qwen by tylergriffin1350)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tylergriffin1350/carl-qwen.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tylergriffin1350/carl-qwen/issues"
+  },
+  "homepage": "https://github.com/tylergriffin1350/carl-qwen#readme",
+  "engines": {
+    "node": ">=16.7.0"
+  }
+}
