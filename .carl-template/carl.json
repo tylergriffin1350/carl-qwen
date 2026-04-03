@@ -94,7 +94,7 @@
         },
         {
           "id": 1,
-          "text": "LOAD BEFORE EXECUTE: Before ANY /paul:* command, MUST Read the command file (~/.qwen/paul-framework/commands/qwen-paul/{name}.md) AND its execution_context workflow file. NEVER execute PAUL commands from memory or inference - always load the actual files first. If files cannot be loaded, STOP and inform user.",
+          "text": "LOAD BEFORE EXECUTE: Before ANY /paul:* command, MUST Read the command file (~/.qwen/commands/qwen-paul/{name}.md) AND its execution_context workflow file from ~/.qwen/paul-framework/workflows/. NEVER execute PAUL commands from memory or inference - always load the actual files first. If files cannot be loaded, STOP and inform user.",
           "added": null,
           "last_reviewed": null,
           "source": "template"
